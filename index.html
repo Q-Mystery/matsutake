@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>松茸妈妈护照｜三语小程序原型</title>
+  <style>
+    :root{
+      --phone-w:430px;--phone-h:1240px;
+      --green-950:#173524;--green-900:#1f3d2b;--green-800:#28513a;--green-700:#366b4d;--green-600:#4b8a63;--green-100:#e8f4ed;--green-050:#f5fbf7;
+      --gold-700:#b87816;--gold-600:#d99b38;--gold-100:#fff3d8;--brown-700:#745034;--brown-100:#f2e3d2;--red-600:#c95644;--red-100:#ffe8e2;--blue-600:#3f78a8;--blue-100:#e7f2fb;
+      --ink:#24332b;--muted:#718075;--line:#e2e9e4;--paper:#fffdf8;--white:#fff;--shadow:0 18px 55px rgba(31,61,43,.18);--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#f1f8f3,#fff7e8);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink)}
+    body{display:flex;justify-content:center;align-items:flex-start;padding:18px 0 32px}.mini-app{width:min(var(--phone-w),100vw);height:var(--phone-h);background:var(--paper);position:relative;box-shadow:var(--shadow);overflow:hidden;border-radius:30px}.status{height:calc(30px + var(--safe-top));padding:var(--safe-top) 18px 0;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:900;color:rgba(36,51,43,.78);background:rgba(255,253,248,.97);position:relative;z-index:50}.nav{height:54px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);background:rgba(255,253,248,.98);position:relative;z-index:50}.nav-title{font-size:16px;font-weight:950;color:var(--green-950);max-width:176px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav-back{position:absolute;left:8px;top:7px;border:0;background:transparent;width:42px;height:40px;border-radius:50%;font-size:28px;color:var(--green-950);cursor:pointer}.lang-switch{position:absolute;right:8px;top:8px;display:flex;gap:3px;background:var(--green-100);border-radius:999px;padding:3px}.lang-switch button{border:0;background:transparent;border-radius:999px;padding:7px 8px;font-size:11px;font-weight:950;color:var(--green-800);cursor:pointer}.lang-switch button.active{background:var(--green-800);color:#fff}.content{height:calc(var(--phone-h) - 30px - var(--safe-top) - 54px - 76px - var(--safe-bottom));overflow:hidden;background:radial-gradient(circle at 14% 0%,rgba(217,155,56,.13),transparent 32%),linear-gradient(180deg,#fffdf8 0%,#f6fbf7 100%)}.screen{display:none;min-height:100%;animation:fade .18s ease}.screen.active{display:block}@keyframes fade{from{opacity:.28;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .cover{padding:16px 16px 0}.forest-card{border-radius:26px;min-height:172px;padding:20px;color:#fff;background:linear-gradient(135deg,rgba(31,61,43,.94),rgba(75,138,99,.68)),url("data:image/svg+xml,%3Csvg width='430' height='230' viewBox='0 0 430 230' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='430' height='230' fill='%2375a982'/%3E%3Ccircle cx='350' cy='58' r='38' fill='%23d99b38' fill-opacity='.55'/%3E%3Cpath d='M0 165C58 116 91 170 150 128C210 85 255 114 315 72C360 40 390 55 430 25V230H0Z' fill='%23fff' fill-opacity='.16'/%3E%3Cpath d='M0 190C65 145 108 184 176 150C235 120 280 143 340 106C380 82 405 90 430 74V230H0Z' fill='%23fff' fill-opacity='.18'/%3E%3C/svg%3E");background-size:cover;box-shadow:0 16px 28px rgba(31,61,43,.22)}.forest-card h1,.forest-card h2{margin:10px 0 8px;font-size:28px;line-height:1.12;letter-spacing:-.04em}.forest-card p{margin:0;font-size:13px;line-height:1.55;opacity:.94}.mini-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:900;color:inherit}.section{padding:15px 16px 0}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:10px}.section-title h3{margin:0;font-size:16px;color:var(--green-950)}.more{font-size:12px;font-weight:950;color:var(--green-700)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.card,.card-btn{border:1px solid var(--line);background:rgba(255,255,255,.94);border-radius:20px;padding:13px;box-shadow:0 8px 20px rgba(31,61,43,.06)}.card-btn{display:block;width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.card-btn:active,.primary:active,.secondary:active,.gold-btn:active,.danger-btn:active,.item-btn:active{transform:scale(.985)}.card h4,.card-btn h4{margin:0 0 6px;font-size:14px;color:var(--green-950);display:flex;align-items:center;gap:6px}.card p,.card-btn p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.big-num{font-size:25px;font-weight:950;color:var(--green-800);margin-bottom:4px}.progress{height:9px;background:#edf0eb;border-radius:999px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green-600);border-radius:999px}
+    .list{display:flex;flex-direction:column;gap:9px}.item-btn,.list-item{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.9);border-radius:18px;padding:11px;display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;color:var(--ink);font:inherit;text-align:left}.item-btn{cursor:pointer}.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--green-100);font-size:22px;color:var(--green-800);font-weight:950}.item-btn h4,.list-item h4{margin:0 0 3px;font-size:13px;color:var(--green-950)}.item-btn p,.list-item p{margin:0;font-size:11px;color:var(--muted);line-height:1.38}.arrow{font-size:20px;color:var(--muted)}.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.tag{display:inline-flex;align-items:center;border-radius:999px;padding:6px 9px;background:var(--green-100);color:var(--green-800);font-size:11px;font-weight:950;white-space:nowrap}.tag.gold{background:var(--gold-100);color:#9b6a13}.tag.red{background:var(--red-100);color:#ad503e}.tag.blue{background:var(--blue-100);color:var(--blue-600)}.amount{font-weight:950;color:var(--gold-700);white-space:nowrap}.note{border:1px solid #f3d899;background:var(--gold-100);color:#80601d;border-radius:18px;padding:12px;font-size:12px;line-height:1.55}.form{display:flex;flex-direction:column;gap:10px}.field{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:11px 13px;text-align:left;color:var(--ink);font:inherit}.field label{display:block;font-size:11px;color:var(--muted);font-weight:900;margin-bottom:5px}.field .value{font-size:14px;font-weight:950;color:var(--green-950);display:flex;align-items:center;justify-content:space-between;gap:8px}.primary,.secondary,.gold-btn,.danger-btn{width:100%;border:0;border-radius:16px;padding:13px 14px;font-size:14px;font-weight:950;cursor:pointer;box-shadow:0 10px 22px rgba(40,81,58,.18)}.primary{background:var(--green-800);color:#fff}.secondary{background:#fff;color:var(--green-800);border:1px solid var(--line);box-shadow:none}.gold-btn{background:var(--gold-600);color:#fff}.danger-btn{background:var(--red-600);color:#fff}.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .timeline{display:flex;flex-direction:column}.timeline-item{position:relative;padding:0 0 14px 23px;border-left:2px dashed #d7e1d9;margin-left:8px}.timeline-item:last-child{border-left-color:transparent;padding-bottom:0}.timeline-item:before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--green-700);border:3px solid #fff;box-shadow:0 0 0 2px var(--green-100)}.timeline-item h4{margin:0 0 4px;font-size:13px;color:var(--green-950)}.timeline-item p{margin:0;font-size:11px;color:var(--muted);line-height:1.42}.switch-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.switch-row:last-child{border-bottom:0}.toggle{width:43px;height:24px;border-radius:999px;background:var(--green-700);padding:3px;position:relative;flex:0 0 auto}.toggle:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;background:#fff;border-radius:50%}.voice{display:grid;grid-template-columns:44px 1fr 46px;align-items:center;gap:10px;background:var(--green-100);border-radius:18px;padding:12px;color:var(--green-950)}.play{width:44px;height:44px;border-radius:50%;background:var(--green-800);color:#fff;display:grid;place-items:center;font-weight:950}.wave{height:24px;background:repeating-linear-gradient(90deg,var(--green-600) 0 4px,transparent 4px 9px);mask-image:linear-gradient(180deg,transparent 20%,#000 20%,#000 80%,transparent 80%);opacity:.75;border-radius:999px}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff,#f7fbf7);padding:12px}.stat strong{display:block;font-size:22px;color:var(--green-800);margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}.qr-box{width:120px;height:120px;background:linear-gradient(90deg,#111 10px,transparent 10px) 0 0/22px 22px,linear-gradient(#111 10px,transparent 10px) 0 0/22px 22px,#fff;border:10px solid #fff;outline:1px solid var(--line);border-radius:14px;margin:0 auto;position:relative}.qr-box:after{content:"Matsu";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:12px;background:var(--green-800);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:950}.split-bar{display:grid;grid-template-columns:40% 20% 20% 20%;height:16px;border-radius:999px;overflow:hidden;margin:11px 0}.split-bar span:nth-child(1){background:var(--green-700)}.split-bar span:nth-child(2){background:var(--gold-600)}.split-bar span:nth-child(3){background:var(--blue-600)}.split-bar span:nth-child(4){background:var(--brown-700)}.consumer-hero{height:218px;margin-bottom:12px;border-radius:0 0 28px 28px;background:linear-gradient(180deg,rgba(31,61,43,.08),rgba(31,61,43,.86)),url("data:image/svg+xml,%3Csvg width='430' height='260' viewBox='0 0 430 260' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='430' height='260' fill='%23dfeddf'/%3E%3Ccircle cx='350' cy='54' r='36' fill='%23d99b38' fill-opacity='.55'/%3E%3Cpath d='M0 184C43 134 73 157 119 129C177 94 202 124 248 91C302 52 334 84 430 38V260H0Z' fill='%2375a982'/%3E%3Cpath d='M0 214C51 173 97 205 151 164C200 126 247 160 295 128C338 99 363 104 430 91V260H0Z' fill='%23366b4d'/%3E%3Cellipse cx='100' cy='199' rx='34' ry='18' fill='%23fffaf0' fill-opacity='.86'/%3E%3Cellipse cx='99' cy='185' rx='21' ry='30' fill='%23c07a4a' fill-opacity='.9'/%3E%3Cellipse cx='295' cy='207' rx='42' ry='22' fill='%23fffaf0' fill-opacity='.88'/%3E%3Cellipse cx='293' cy='188' rx='24' ry='34' fill='%23c07a4a' fill-opacity='.9'/%3E%3C/svg%3E");background-size:cover;color:#fff;display:flex;align-items:flex-end;padding:22px 16px}.consumer-hero h2{margin:8px 0 6px;font-size:25px;line-height:1.08;letter-spacing:-.03em}.consumer-hero p{margin:0;font-size:12px;opacity:.92}.success-icon{width:74px;height:74px;border-radius:50%;background:var(--green-100);display:grid;place-items:center;margin:16px auto 10px;font-size:38px;color:var(--green-800)}.success{text-align:center;padding:30px 20px 0}.success h2{margin:8px 0;color:var(--green-950)}.success p{margin:0;color:var(--muted);line-height:1.65;font-size:13px}.bottom-tab{position:absolute;left:0;right:0;bottom:0;height:calc(76px + var(--safe-bottom));padding-bottom:var(--safe-bottom);background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:60}.tab-btn{border:0;background:transparent;display:grid;place-items:center;gap:2px;padding:7px 0 8px;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}.tab-btn b{font-size:20px;line-height:1}.tab-btn.active{color:var(--green-800);font-weight:950}.toast{position:absolute;left:50%;bottom:calc(92px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);background:rgba(23,53,36,.92);color:#fff;border-radius:999px;padding:10px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (max-width:430px){body{padding:0}.mini-app{border-radius:0;width:100vw}.nav-title{max-width:160px}}
+  
+
+    /* ===== 乡村文旅小程序风格增强层：仅改变视觉，不改原内容与业务结构 ===== */
+    :root{
+      --phone-w:430px;
+      --phone-h:1240px;
+      --fresh-bg:#F7F4EA;
+      --paper:#FFFDF6;
+      --paper-2:#FFF8EA;
+      --green-950:#173B28;
+      --green-900:#1D4D34;
+      --green-800:#25663F;
+      --green-700:#347A50;
+      --green-600:#4C9865;
+      --green-100:#E7F4EA;
+      --green-050:#F4FBF4;
+      --gold-700:#B76A18;
+      --gold-600:#EDA73A;
+      --gold-100:#FFF1C9;
+      --brown-700:#7B4E2F;
+      --brown-500:#A76435;
+      --brown-100:#F4E4CF;
+      --red-600:#EE4F63;
+      --red-100:#FFE3E8;
+      --blue-600:#3B7FA8;
+      --blue-100:#E5F4F7;
+      --ink:#22352A;
+      --muted:#748278;
+      --line:rgba(50,105,70,.12);
+      --shadow:0 16px 38px rgba(50,93,60,.12);
+    }
+    html,body{
+      background:
+        radial-gradient(circle at 18% 12%,rgba(239,183,82,.24),transparent 28%),
+        radial-gradient(circle at 90% 0%,rgba(116,183,133,.22),transparent 34%),
+        linear-gradient(180deg,#EEF8EF 0%,#FFF4DF 100%);
+    }
+    body{padding:14px 0 28px;}
+    .mini-app{
+      border-radius:32px;
+      background:var(--fresh-bg);
+      box-shadow:0 28px 70px rgba(23,59,40,.22), inset 0 0 0 1px rgba(255,255,255,.72);
+      isolation:isolate;
+    }
+    .mini-app:before{
+      content:"";
+      position:absolute;inset:0;pointer-events:none;z-index:0;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,0) 24%),
+        radial-gradient(circle at 8% 32%,rgba(237,167,58,.09),transparent 20%),
+        radial-gradient(circle at 96% 44%,rgba(76,152,101,.10),transparent 22%);
+    }
+    .status,.nav,.content,.bottom-tab,.toast{position:relative;z-index:1;}
+    .status{
+      height:calc(34px + var(--safe-top));
+      background:linear-gradient(180deg,rgba(255,253,246,.96),rgba(255,253,246,.82));
+      border-bottom:0;
+      color:#172B20;
+      font-size:13px;
+      letter-spacing:.02em;
+    }
+    .status span:first-child{font-size:15px;font-weight:950;}
+    .nav{
+      height:58px;
+      background:linear-gradient(180deg,rgba(255,253,246,.94),rgba(255,253,246,.80));
+      border-bottom:0;
+      backdrop-filter:blur(16px);
+    }
+    .nav:after{
+      content:"";
+      position:absolute;left:16px;right:16px;bottom:0;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(32,81,52,.16),transparent);
+    }
+    .nav-title{
+      font-size:17px;font-weight:950;color:var(--ink);max-width:138px;letter-spacing:.02em;
+    }
+    .nav-back{
+      left:10px;top:8px;width:42px;height:42px;
+      color:var(--ink);background:rgba(255,255,255,.58);
+      box-shadow:inset 0 0 0 1px rgba(42,82,58,.08);
+    }
+    .lang-switch{
+      left:52px;right:auto;top:11px;
+      padding:3px;gap:2px;
+      background:rgba(255,255,255,.70);
+      border:1px solid rgba(42,82,58,.12);
+      box-shadow:0 6px 16px rgba(31,61,43,.08);
+      backdrop-filter:blur(10px);
+    }
+    .lang-switch button{padding:6px 7px;font-size:10px;color:var(--green-800);}
+    .lang-switch button.active{background:linear-gradient(135deg,var(--green-800),var(--green-600));}
+    .wx-capsule{
+      position:absolute;right:11px;top:9px;width:88px;height:38px;border-radius:999px;
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(30,52,38,.12);
+      box-shadow:0 8px 22px rgba(32,52,38,.10), inset 0 0 0 1px rgba(255,255,255,.8);
+      display:flex;align-items:center;justify-content:space-around;
+      pointer-events:none;color:#17231A;font-weight:950;
+    }
+    .wx-capsule span{letter-spacing:3px;font-size:17px;transform:translateY(-1px);}
+    .wx-capsule:before{content:"";position:absolute;left:49%;top:9px;bottom:9px;width:1px;background:rgba(20,36,27,.10);}
+    .wx-capsule i{width:22px;height:22px;border-radius:50%;border:4px solid #171C18;display:block;position:relative;}
+    .wx-capsule i:after{content:"";position:absolute;inset:4px;background:#171C18;border-radius:50%;}
+    .content{
+      overflow-y:auto;overflow-x:hidden;
+      background:
+        linear-gradient(160deg,rgba(255,246,224,.88),rgba(244,251,244,.96) 42%,rgba(255,253,246,.92)),
+        radial-gradient(circle at 0% 18%,rgba(237,167,58,.12),transparent 28%);
+      scroll-behavior:smooth;
+      padding-bottom:12px;
+    }
+    .content::-webkit-scrollbar{width:0;height:0;}
+    .screen{padding-bottom:18px;}
+    .cover{padding:16px 14px 0;}
+    .forest-card{
+      min-height:202px;border-radius:30px;padding:22px 20px 20px;overflow:hidden;position:relative;
+      background:
+        linear-gradient(180deg,rgba(23,59,40,.12),rgba(23,59,40,.78)),
+        radial-gradient(circle at 76% 20%,rgba(255,217,112,.60),transparent 14%),
+        url("data:image/svg+xml,%3Csvg width='430' height='240' viewBox='0 0 430 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23BEE8CD'/%3E%3Cstop offset='1' stop-color='%234C8E5F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='430' height='240' fill='url(%23g)'/%3E%3Cpath d='M0 160C54 103 95 151 151 105C214 53 260 97 318 60C363 31 395 38 430 14V240H0Z' fill='%23E6F2D1' fill-opacity='.60'/%3E%3Cpath d='M0 190C48 151 103 180 156 136C219 84 255 127 317 87C366 56 392 70 430 52V240H0Z' fill='%237CB568' fill-opacity='.78'/%3E%3Cpath d='M0 216C55 180 101 205 158 170C220 132 272 151 334 117C381 92 407 101 430 91V240H0Z' fill='%232D7446' fill-opacity='.88'/%3E%3Cpath d='M35 202C80 185 119 183 168 189C222 196 272 184 324 171C365 160 400 157 430 158V240H0V215C10 211 22 207 35 202Z' fill='%23F5D16B' fill-opacity='.26'/%3E%3C/svg%3E");
+      background-size:cover;background-position:center;
+      box-shadow:0 18px 32px rgba(23,59,40,.20);
+    }
+    .forest-card:before{
+      content:"";position:absolute;left:-42px;top:-42px;width:124px;height:124px;border-radius:38px;
+      background:rgba(255,255,255,.13);transform:rotate(25deg);
+    }
+    .forest-card:after{
+      content:"";position:absolute;right:16px;bottom:14px;width:70px;height:48px;opacity:.55;
+      background:url("data:image/svg+xml,%3Csvg width='90' height='58' viewBox='0 0 90 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 49h74L69 24 56 42 42 12 28 38 19 28Z' fill='%23fff' fill-opacity='.65'/%3E%3Cpath d='M9 51h73' stroke='%23fff' stroke-opacity='.75' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .forest-card h1,.forest-card h2{font-size:31px;line-height:1.08;text-shadow:0 2px 10px rgba(0,0,0,.15);position:relative;z-index:1;}
+    .forest-card p,.mini-pill{position:relative;z-index:1;}
+    .mini-pill{
+      background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(10px);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+    }
+    .section{padding:15px 14px 0;}
+    .section-title{margin-bottom:10px;}
+    .section-title h3{
+      font-size:18px;color:var(--green-900);letter-spacing:.02em;position:relative;padding-left:11px;
+    }
+    .section-title h3:before{
+      content:"";position:absolute;left:0;top:4px;width:4px;height:18px;border-radius:999px;background:linear-gradient(180deg,var(--green-700),var(--gold-600));
+    }
+    .more{color:var(--green-700);background:rgba(231,244,234,.70);border-radius:999px;padding:5px 8px;}
+    .grid-2{gap:11px}.grid-3{gap:9px}
+    .card,.card-btn,.item-btn,.list-item,.field,.stat{
+      border:1px solid rgba(49,103,69,.10);
+      background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,253,246,.92));
+      box-shadow:0 10px 26px rgba(38,84,55,.08);
+    }
+    .card,.card-btn{border-radius:22px;}
+    .card-btn{min-height:90px;position:relative;overflow:hidden;}
+    .card-btn:after,.card:after{
+      content:"";position:absolute;right:-28px;bottom:-28px;width:84px;height:84px;border-radius:50%;
+      background:radial-gradient(circle,rgba(76,152,101,.10),rgba(76,152,101,0) 64%);pointer-events:none;
+    }
+    .card{position:relative;overflow:hidden;}
+    .item-btn,.list-item{border-radius:21px;grid-template-columns:48px 1fr auto;padding:12px;}
+    .avatar{
+      width:48px;height:48px;border-radius:17px;
+      background:linear-gradient(135deg,var(--green-100),#FFF5D8);
+      color:var(--green-900);box-shadow:inset 0 0 0 1px rgba(255,255,255,.70);
+    }
+    .item-btn h4,.list-item h4,.card h4,.card-btn h4{font-size:14px;color:var(--ink);}
+    .item-btn p,.list-item p,.card p,.card-btn p{font-size:12px;color:var(--muted);}
+    .big-num{color:var(--green-800);letter-spacing:-.04em;}
+    .tag{
+      background:rgba(231,244,234,.92);border:1px solid rgba(47,125,80,.10);
+      color:var(--green-800);box-shadow:0 5px 12px rgba(44,97,62,.05);
+    }
+    .tag.gold{background:#FFF2C9;color:#A66912}.tag.red{background:#FFE2E7;color:#D73E55}.tag.blue{background:#E5F5F7;color:#357A9E}
+    .primary,.secondary,.gold-btn,.danger-btn{
+      border-radius:18px;padding:14px 16px;letter-spacing:.02em;
+    }
+    .primary{background:linear-gradient(135deg,var(--green-900),var(--green-600));box-shadow:0 12px 24px rgba(37,102,63,.22);}
+    .gold-btn{background:linear-gradient(135deg,#F8BE55,#EB8F2C);box-shadow:0 12px 24px rgba(206,126,28,.20);}
+    .danger-btn{background:linear-gradient(135deg,#F45B68,#D94355);box-shadow:0 12px 24px rgba(217,67,85,.20);}
+    .secondary{background:rgba(255,255,255,.92);color:var(--green-800);}
+    .progress{background:#ECF0E8;height:10px;box-shadow:inset 0 1px 4px rgba(23,59,40,.08);}
+    .progress span{background:linear-gradient(90deg,var(--green-700),#84BF68,#F0B64A);}
+    .note{
+      border:1px solid rgba(213,156,63,.18);
+      background:linear-gradient(135deg,#FFF6D8,#FFFDF6 62%,#EFF9EF);
+      color:#765427;border-radius:22px;box-shadow:0 10px 24px rgba(213,156,63,.08);
+    }
+    .timeline-item{border-left-color:rgba(47,125,80,.20);}
+    .timeline-item:before{background:linear-gradient(135deg,var(--green-800),var(--gold-600));}
+    .switch-row{border-bottom:1px dashed rgba(47,125,80,.16);}
+    .toggle{background:linear-gradient(135deg,var(--green-800),var(--green-600));}
+    .voice{background:linear-gradient(135deg,#E7F4EA,#FFF8DF);border:1px solid rgba(47,125,80,.10);box-shadow:0 10px 26px rgba(38,84,55,.08);}
+    .play{background:linear-gradient(135deg,var(--green-900),var(--green-600));}
+    .qr-box{box-shadow:0 14px 30px rgba(23,59,40,.10);}
+    .consumer-hero{
+      min-height:246px;height:246px;border-radius:0 0 34px 34px;position:relative;overflow:hidden;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.18),rgba(23,59,40,.88)),
+        radial-gradient(circle at 82% 20%,rgba(252,202,74,.68),transparent 13%),
+        url("data:image/svg+xml,%3Csvg width='430' height='270' viewBox='0 0 430 270' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='430' height='270' fill='%23CBECCF'/%3E%3Cpath d='M0 178C48 128 83 156 130 122C194 76 232 115 286 75C337 38 380 54 430 20V270H0Z' fill='%23E8F1C9'/%3E%3Cpath d='M0 214C67 174 105 199 159 163C221 122 267 151 321 116C367 87 399 93 430 80V270H0Z' fill='%2389BB66'/%3E%3Cpath d='M0 238C60 207 118 219 174 193C242 160 283 179 345 148C385 128 410 126 430 120V270H0Z' fill='%23356F47'/%3E%3Cpath d='M0 226C92 196 176 199 260 176C326 158 385 153 430 157V270H0Z' fill='%23E0B657' fill-opacity='.30'/%3E%3C/svg%3E");
+      background-size:cover;background-position:center;color:#fff;align-items:flex-end;padding:26px 16px;
+    }
+    .consumer-hero:before{
+      content:"";position:absolute;left:16px;right:16px;top:14px;height:36px;border-radius:999px;
+      background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
+    }
+    .consumer-hero h2{font-size:30px;text-shadow:0 2px 12px rgba(0,0,0,.22);position:relative;z-index:1;}
+    .consumer-hero p,.consumer-hero .mini-pill{position:relative;z-index:1;}
+    .success{padding-top:42px;}
+    .success-icon{
+      background:linear-gradient(135deg,var(--green-100),#FFF3C8);box-shadow:0 12px 28px rgba(38,84,55,.10);
+    }
+    .admin-stats .stat{cursor:pointer;border:0;text-align:left;}
+    .stat strong{color:var(--green-800);}
+    .split-bar{height:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 6px 16px rgba(47,125,80,.08);}
+    .bottom-tab{
+      height:calc(80px + var(--safe-bottom));
+      background:rgba(255,255,255,.96);
+      border-top:1px solid rgba(47,125,80,.12);
+      box-shadow:0 -10px 30px rgba(31,61,43,.08);
+      backdrop-filter:blur(14px);
+    }
+    .tab-btn{font-size:12px;color:#8B928C;}
+    .tab-btn b{font-size:24px;filter:grayscale(.65);}
+    .tab-btn.active{color:var(--green-900);}
+    .tab-btn.active b{filter:none;transform:translateY(-1px);}
+    .tab-btn.active span{position:relative;}
+    .tab-btn.active span:after{content:"";position:absolute;left:50%;bottom:-9px;width:24px;height:4px;border-radius:999px;background:#F0B64A;transform:translateX(-50%);}
+    .toast{box-shadow:0 14px 30px rgba(23,59,40,.20);}
+    #admin .section:first-child:before,
+    #story .section:first-child:before{
+      content:"";display:block;height:86px;margin:0 -14px 14px;border-radius:0 0 28px 28px;
+      background:
+        radial-gradient(circle at 82% 18%,rgba(255,204,79,.82),transparent 17%),
+        linear-gradient(135deg,#FFF3DD,#F2FBF1);
+    }
+    #premium .card .big-num{font-size:34px;color:#E18324;}
+    #batch .card{background:linear-gradient(180deg,#FFFDF8,#F5EFE1);}
+    #childcare .forest-card{background-image:linear-gradient(180deg,rgba(23,59,40,.04),rgba(23,59,40,.80)),radial-gradient(circle at 72% 18%,rgba(255,209,94,.55),transparent 16%),url("data:image/svg+xml,%3Csvg width='430' height='240' viewBox='0 0 430 240' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='430' height='240' fill='%23BFE6C9'/%3E%3Cpath d='M0 172C70 135 112 167 165 128C221 87 271 108 324 73C371 42 397 43 430 24V240H0Z' fill='%23F3E4A4' fill-opacity='.64'/%3E%3Cpath d='M0 209C79 181 129 205 183 164C239 122 286 151 335 124C379 100 404 99 430 90V240H0Z' fill='%23579C62' fill-opacity='.88'/%3E%3C/svg%3E");}
+    @media (max-width:430px){body{padding:0}.mini-app{border-radius:0}.nav-title{max-width:122px}.wx-capsule{right:8px}.lang-switch{left:48px}}
+
+  </style>
+</head>
+<body>
+  <main class="mini-app" aria-label="松茸妈妈护照小程序原型">
+    <div class="status"><span>9:41</span><span>5G ▰▰▰ 🔋</span></div>
+    <header class="nav">
+      <button class="nav-back" type="button" data-back="true" aria-label="返回">‹</button>
+      <div class="nav-title" id="pageTitle">身份选择</div>
+      <div class="lang-switch" aria-label="语言切换">
+        <button type="button" data-lang="zh" class="active">中</button>
+        <button type="button" data-lang="ja">日</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <div class="wx-capsule" aria-hidden="true"><span>•••</span><i></i></div>
+    </header>
+
+    <div class="content" id="content">
+      <section class="screen active" id="role" data-title="title_role" data-tab="none">
+        <div class="cover"><div class="forest-card"><span class="mini-pill" data-i18n="brand_pill">三语可选｜中・日・EN</span><h1 data-i18n="brand_title">松茸妈妈护照</h1><p data-i18n="brand_desc">连接采集组溯源、生产者叙事、季节性托育和透明溢价分配的小程序。</p></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="choose_role">选择身份</h3><span class="more" data-i18n="prototype_mode">原型演示</span></div><div class="list">
+          <button class="item-btn" type="button" data-go="motherHome"><div class="avatar">👩</div><div><h4 data-i18n="role_mother">我是采摘母亲</h4><p data-i18n="role_mother_desc">查看采集组、孩子托育、收益和故事授权</p></div><span class="arrow">›</span></button>
+          <button class="item-btn" type="button" data-go="grandma"><div class="avatar">👵</div><div><h4 data-i18n="role_grandma">我是奶奶照护员</h4><p data-i18n="role_grandma_desc">查看排班、签到签退与异常上报</p></div><span class="arrow">›</span></button>
+          <button class="item-btn" type="button" data-go="admin"><div class="avatar">🧑‍💼</div><div><h4 data-i18n="role_admin">我是合作社管理员</h4><p data-i18n="role_admin_desc">管理批次、二维码、托育点和溢价分配</p></div><span class="arrow">›</span></button>
+          <button class="item-btn" type="button" data-go="consumer"><div class="avatar">📱</div><div><h4 data-i18n="role_consumer">我是消费者</h4><p data-i18n="role_consumer_desc">查看三语溯源故事和社区回馈</p></div><span class="arrow">›</span></button>
+        </div></div>
+      </section>
+
+      <section class="screen" id="motherHome" data-title="title_mother_home" data-tab="home">
+        <div class="cover"><div class="forest-card"><span class="mini-pill" data-i18n="mother_pill">采摘母亲端</span><h2 data-i18n="mother_greeting">央金，早上好</h2><p data-i18n="mother_desc">今日山场为“吉迪 03 号山场”。孩子已在 C01 菌伞点签到。</p></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="today_status">今日状态</h3><span class="more" data-i18n="season_day">采摘季第18天</span></div><div class="grid-2"><button class="card-btn" type="button" data-go="trace"><div class="big-num">8.6kg</div><p data-i18n="today_weight">本组今日交货</p><div class="progress"><span style="width:78%"></span></div></button><button class="card-btn" type="button" data-go="premium"><div class="big-num">¥126</div><p data-i18n="today_bonus">预计今日溢价奖励</p><div class="progress"><span style="width:62%"></span></div></button></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="quick_entry">快捷入口</h3><span class="more" data-i18n="all_jump">全部可跳转</span></div><div class="grid-2"><button class="card-btn" type="button" data-go="trace"><h4 data-i18n="my_group">🧺 我的采集组</h4><p data-i18n="my_group_desc">吉迪松茸妈妈2组，4名成员</p></button><button class="card-btn" type="button" data-go="childcare"><h4 data-i18n="childcare_home">☂️ 孩子托育</h4><p data-i18n="childcare_home_desc">拉姆已签到，15:30签退</p></button><button class="card-btn" type="button" data-go="premium"><h4 data-i18n="my_income">💰 我的收益</h4><p data-i18n="income_desc">本季累计溢价奖励 ¥1,280</p></button><button class="card-btn" type="button" data-go="story"><h4 data-i18n="story_auth">🎙️ 故事授权</h4><p data-i18n="story_auth_desc">合影已授权，语音已上传</p></button></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="coop_notice">合作社通知</h3><button class="secondary" type="button" data-go="notice" style="width:auto;padding:7px 10px;border-radius:999px;font-size:12px;" data-i18n="view_all">查看全部</button></div><div class="list"><button class="item-btn" type="button" data-go="notice"><div class="avatar">📣</div><div><h4 data-i18n="notice_1_title">今日收购时间延长</h4><p data-i18n="notice_1_desc">礼品级松茸请单独分拣后交货。</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="childcare"><div class="avatar">☂️</div><div><h4 data-i18n="notice_2_title">市场安全角已开放</h4><p data-i18n="notice_2_desc">交货时可临时照看孩子。</p></div><span class="arrow">›</span></button></div></div>
+      </section>
+
+      <section class="screen" id="trace" data-title="title_trace" data-tab="trace">
+        <div class="section"><div class="section-title"><h3 data-i18n="today_record">今日采摘记录</h3><span class="more" data-i18n="pending_review">待管理员审核</span></div><div class="form"><button class="field" type="button" data-go="groupDetail"><label data-i18n="field_group">采集组</label><div class="value"><span data-i18n="group_name">吉迪松茸妈妈2组</span><span>›</span></div></button><button class="field" type="button" data-go="mountainArea"><label data-i18n="field_area">山场编号</label><div class="value"><span data-i18n="area_name">JD-03｜吉迪03号山场</span><span>›</span></div></button><button class="field" type="button" data-go="datePicker"><label data-i18n="field_date">采摘日期</label><div class="value">2026-08-12 <span data-i18n="today">今天</span></div></button><button class="field" type="button" data-go="groupDetail"><label data-i18n="field_members">参与组员</label><div class="value"><span data-i18n="members_names">央金、卓玛、拉珍、白玛</span><span>4</span></div></button><button class="field" type="button" data-go="batch"><label data-i18n="field_quality">品质等级</label><div class="value"><span data-i18n="quality_gift">礼品级</span><span>›</span></div></button><button class="primary" type="button" data-go="recordSuccess" data-i18n="submit_record">提交采摘记录</button></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="trace_timeline">溯源时间线</h3><span class="more" data-i18n="before_qr">批次生成前</span></div><div class="card"><div class="timeline"><div class="timeline-item"><h4 data-i18n="timeline_1_title">07:00 采集组签到</h4><p data-i18n="timeline_1_desc">NFC腕带或身份码记录采集组与山场。</p></div><div class="timeline-item"><h4 data-i18n="timeline_2_title">14:30 村口收购点交货</h4><p data-i18n="timeline_2_desc">合作社录入重量与品质等级。</p></div><div class="timeline-item"><h4 data-i18n="timeline_3_title">17:00 生成二维码</h4><p data-i18n="timeline_3_desc">消费者可查看山场、故事与溢价分配。</p></div></div></div></div>
+      </section>
+
+      <section class="screen" id="recordSuccess" data-title="title_record_success" data-tab="trace"><div class="success"><div class="success-icon">✓</div><h2 data-i18n="record_success_title">采摘记录已提交</h2><p data-i18n="record_success_desc">等待合作社质检员审核后，将生成批次二维码和三语消费者页面。</p></div><div class="section"><div class="btn-row"><button class="secondary" type="button" data-go="trace" data-i18n="back_trace">返回采摘</button><button class="primary" type="button" data-go="batch" data-i18n="view_batch">查看批次</button></div></div></section>
+
+      <section class="screen" id="groupDetail" data-title="title_group_detail" data-tab="trace"><div class="section"><div class="section-title"><h3 data-i18n="group_name">吉迪松茸妈妈2组</h3><span class="more" data-i18n="verified">已认证</span></div><div class="note" data-i18n="group_detail_desc">以采集组为单位溯源，保护个人隐私，同时让真实劳动被看见。</div></div><div class="section"><div class="grid-3"><div class="card"><div class="big-num">4</div><p data-i18n="members">组员</p></div><div class="card"><div class="big-num">JD-03</div><p data-i18n="field_area">山场编号</p></div><div class="card"><div class="big-num">11</div><p data-i18n="years_exp">年经验</p></div></div></div><div class="section"><div class="list"><button class="item-btn" type="button" data-go="story"><div class="avatar">央</div><div><h4 data-i18n="person_yangjin">央金妈妈</h4><p data-i18n="member_desc_1">11年采摘经验｜语音已授权</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="story"><div class="avatar">卓</div><div><h4 data-i18n="person_zhuoma">卓玛妈妈</h4><p data-i18n="member_desc_2">8年采摘经验｜仅展示合影</p></div><span class="arrow">›</span></button></div></div><div class="section"><button class="primary" type="button" data-go="trace" data-i18n="back_trace">返回采摘</button></div></section>
+
+      <section class="screen" id="mountainArea" data-title="title_area" data-tab="trace"><div class="cover"><div class="forest-card"><span class="mini-pill">JD-03</span><h2 data-i18n="area_name_short">吉迪03号山场</h2><p data-i18n="area_desc">海拔约3200米，只展示山场故事，不公开精确坐标。</p></div></div><div class="section"><div class="grid-3"><div class="card"><div class="big-num">3200m</div><p data-i18n="altitude">海拔</p></div><div class="card"><div class="big-num">4</div><p data-i18n="groups">采集组</p></div><div class="card"><div class="big-num">92%</div><p data-i18n="eco_score">生态评分</p></div></div></div><div class="section"><div class="note" data-i18n="area_note">山场信息用于消费者理解产地环境，也用于生态管护基金的透明记录。</div></div><div class="section"><button class="primary" type="button" data-go="trace" data-i18n="back_trace">返回采摘</button></div></section>
+
+      <section class="screen" id="datePicker" data-title="title_date" data-tab="trace"><div class="success"><div class="success-icon">📅</div><h2 data-i18n="date_title">日期选择</h2><p data-i18n="date_desc">原型中固定为今天。正式版可选择采摘日期并保留修改日志。</p></div><div class="section"><button class="primary" type="button" data-go="trace" data-i18n="confirm_back">确认并返回</button></div></section>
+
+      <section class="screen" id="story" data-title="title_story" data-tab="profile">
+        <div class="section"><div class="section-title"><h3 data-i18n="story_auth_title">我的故事授权</h3><span class="more" data-i18n="can_revoke">可随时撤回</span></div><div class="card"><div class="switch-row"><div class="toggle"></div><div><h4 data-i18n="auth_photo">展示采集组合影</h4><p data-i18n="auth_photo_desc">消费者可看到采集组照片。</p></div></div><div class="switch-row"><div class="toggle"></div><div><h4 data-i18n="auth_voice">展示15秒语音问候</h4><p data-i18n="auth_voice_desc">用自己的声音向消费者问候。</p></div></div><div class="switch-row"><div class="toggle"></div><div><h4 data-i18n="auth_name">展示昵称，不展示真实全名</h4><p data-i18n="auth_name_desc">默认保护隐私，完整身份不公开。</p></div></div></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="voice_preview">语音预览</h3><span class="more">15s</span></div><button class="voice" type="button" data-go="voice"><div class="play">▶</div><div class="wave"></div><strong>00:15</strong></button></div>
+        <div class="section"><div class="btn-row"><button class="secondary" type="button" data-go="motherHome" data-i18n="back_home">返回首页</button><button class="primary" type="button" data-go="consumer" data-i18n="preview_consumer">预览消费者页</button></div></div>
+      </section>
+
+      <section class="screen" id="voice" data-title="title_voice" data-tab="profile"><div class="success"><div class="success-icon">🎙️</div><h2 data-i18n="voice_playing">正在播放语音问候</h2><p data-i18n="voice_sentence">愿这份松茸把高山清晨的香气带给你。</p></div><div class="section"><button class="primary" type="button" data-go="consumer" data-i18n="voice_back">播放完成，返回</button></div></section>
+
+      <section class="screen" id="childcare" data-title="title_childcare" data-tab="childcare">
+        <div class="cover"><div class="forest-card"><span class="mini-pill" data-i18n="fungus_plan">菌伞计划</span><h2 data-i18n="childcare_title">季节性社区互助托育</h2><p data-i18n="childcare_desc">村委会活动室、奶奶院落和交易市场安全角，帮助妈妈安心采摘。</p></div></div>
+        <div class="section"><div class="grid-3"><button class="card-btn" type="button" data-go="childApply"><div class="big-num">3</div><p data-i18n="open_sites">开放点位</p></button><button class="card-btn" type="button" data-go="childcareStatus"><div class="big-num">27</div><p data-i18n="children_today">今日儿童</p></button><button class="card-btn" type="button" data-go="grandma"><div class="big-num">6</div><p data-i18n="grandmas_today">照护员</p></button></div></div>
+        <div class="section"><div class="section-title"><h3 data-i18n="care_actions">托育服务</h3><span class="more" data-i18n="today_checked">今日已签到</span></div><div class="list"><button class="item-btn" type="button" data-go="childApply"><div class="avatar">📝</div><div><h4 data-i18n="child_apply">托育报名</h4><p data-i18n="child_apply_desc">选择日期、点位与健康备注。</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="childcareStatus"><div class="avatar">✅</div><div><h4 data-i18n="child_status">孩子状态</h4><p data-i18n="child_status_desc">C01市场安全角｜已签到。</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="emergency"><div class="avatar">⚠️</div><div><h4 data-i18n="emergency_report">异常上报</h4><p data-i18n="emergency_desc_short">一键通知监护人、村委会和村医。</p></div><span class="arrow">›</span></button></div></div>
+      </section>
+
+      <section class="screen" id="childApply" data-title="title_child_apply" data-tab="childcare"><div class="section"><div class="section-title"><h3 data-i18n="child_apply">托育报名</h3><span class="more" data-i18n="capacity_live">容量实时更新</span></div><div class="form"><button class="field" type="button" data-go="childcareStatus"><label data-i18n="child_name">儿童姓名</label><div class="value"><span data-i18n="child_demo_name">拉姆</span><span>›</span></div></button><button class="field" type="button" data-go="childcareStatus"><label data-i18n="care_site">托育点</label><div class="value"><span data-i18n="market_safe_corner">C01交易市场安全角</span><span>5/8</span></div></button><button class="field" type="button" data-go="datePicker"><label data-i18n="field_date">日期</label><div class="value">2026-08-12 <span data-i18n="today">今天</span></div></button><button class="field" type="button" data-go="childcareStatus"><label data-i18n="health_note">健康备注</label><div class="value"><span data-i18n="health_ok">无过敏，下午提醒喝水</span><span>›</span></div></button><button class="primary" type="button" data-go="applySuccess" data-i18n="submit_apply">提交报名</button></div></div><div class="section"><div class="note" data-i18n="child_apply_note">托育点通过村委会/妇联基础安全核验后开放，签到签退记录仅相关人员可见。</div></div></section>
+
+      <section class="screen" id="applySuccess" data-title="title_apply_success" data-tab="childcare"><div class="success"><div class="success-icon">✓</div><h2 data-i18n="apply_success_title">托育报名已提交</h2><p data-i18n="apply_success_desc">奶奶照护员将在开园前看到儿童名单与健康备注。</p></div><div class="section"><div class="btn-row"><button class="secondary" type="button" data-go="childcare" data-i18n="back_childcare">返回托育</button><button class="primary" type="button" data-go="childcareStatus" data-i18n="view_status">查看状态</button></div></div></section>
+
+      <section class="screen" id="childcareStatus" data-title="title_childcare_status" data-tab="childcare"><div class="section"><div class="section-title"><h3 data-i18n="child_status">孩子托育状态</h3><span class="tag" data-i18n="checked_in">已签到</span></div><div class="card"><h4 data-i18n="child_demo_name">拉姆</h4><p data-i18n="status_desc">C01交易市场安全角｜今日08:20签到｜预计15:30签退。</p><div class="tag-row"><span class="tag gold" data-i18n="grandma_ashi">阿西奶奶负责</span><span class="tag blue">C01</span><span class="tag red" data-i18n="safe_checked">场所已核验</span></div></div></div><div class="section"><div class="timeline"><div class="timeline-item"><h4 data-i18n="check_1">08:20 签到</h4><p data-i18n="check_1_desc">照护员已确认儿童状态正常。</p></div><div class="timeline-item"><h4 data-i18n="check_2">12:00 午间观察</h4><p data-i18n="check_2_desc">已饮水，情绪稳定。</p></div><div class="timeline-item"><h4 data-i18n="check_3">15:30 预计签退</h4><p data-i18n="check_3_desc">母亲交货后可接回。</p></div></div></div><div class="section"><button class="danger-btn" type="button" data-go="emergency" data-i18n="emergency_report">异常上报</button></div></section>
+
+      <section class="screen" id="emergency" data-title="title_emergency" data-tab="childcare"><div class="success"><div class="success-icon">⚠️</div><h2 data-i18n="emergency_title">异常上报入口</h2><p data-i18n="emergency_desc">正式版会同时通知监护人、村委会和村医。原型中点击按钮返回托育页。</p></div><div class="section"><button class="primary" type="button" data-go="childcare" data-i18n="processed_back">已处理，返回</button></div></section>
+
+      <section class="screen" id="grandma" data-title="title_grandma" data-tab="childcare"><div class="cover"><div class="forest-card"><span class="mini-pill" data-i18n="role_grandma">奶奶照护员</span><h2 data-i18n="grandma_ashi_name">阿西奶奶</h2><p data-i18n="grandma_today_desc">今日负责 C01｜服务4小时｜预计5名儿童。</p></div></div><div class="section"><div class="section-title"><h3 data-i18n="children_list">今日儿童</h3><span class="more" data-i18n="on_duty">值班中</span></div><div class="list"><button class="item-btn" type="button" data-go="checkinDone"><div class="avatar">拉</div><div><h4 data-i18n="child_demo_name">拉姆</h4><p data-i18n="child_card_status">08:20已签到，状态正常。</p></div><span class="tag">✓</span></button><button class="item-btn" type="button" data-go="checkinDone"><div class="avatar">尼</div><div><h4 data-i18n="child_demo_name2">尼玛</h4><p data-i18n="child_card_wait">待签到。</p></div><span class="arrow">›</span></button></div></div><div class="section"><div class="btn-row"><button class="secondary" type="button" data-go="emergency" data-i18n="emergency_report">异常上报</button><button class="primary" type="button" data-go="checkinDone" data-i18n="one_click_checkin">一键签到</button></div></div></section>
+
+      <section class="screen" id="checkinDone" data-title="title_checkin_done" data-tab="childcare"><div class="success"><div class="success-icon">✓</div><h2 data-i18n="checkin_done_title">签到已记录</h2><p data-i18n="checkin_done_desc">记录将同步给监护人、村委会和托育看板。</p></div><div class="section"><button class="primary" type="button" data-go="grandma" data-i18n="back_grandma">返回照护员页</button></div></section>
+
+      <section class="screen" id="admin" data-title="title_admin" data-tab="profile"><div class="section"><div class="section-title"><h3 data-i18n="admin_workbench">合作社管理台</h3><span class="more" data-i18n="today_operation">今日运营</span></div><div class="admin-stats"><button class="stat" type="button" data-go="trace"><strong>12</strong><span data-i18n="groups">采集组</span></button><button class="stat" type="button" data-go="batch"><strong>18</strong><span data-i18n="batches">批次</span></button><button class="stat" type="button" data-go="premium"><strong>¥4.2k</strong><span data-i18n="funds">托育基金</span></button></div></div><div class="section"><div class="section-title"><h3 data-i18n="todo_list">待办事项</h3><span class="more">5</span></div><div class="list"><button class="item-btn" type="button" data-go="trace"><div class="avatar">🧺</div><div><h4 data-i18n="manage_records">采摘记录审核</h4><p data-i18n="manage_records_desc">确认重量、等级与批次。</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="batch"><div class="avatar">🔳</div><div><h4 data-i18n="manage_qr">二维码生成</h4><p data-i18n="manage_qr_desc">生成包装扫码页面。</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="premium"><div class="avatar">💰</div><div><h4 data-i18n="manage_premium">溢价分配</h4><p data-i18n="manage_premium_desc">确认分配并生成公开说明。</p></div><span class="arrow">›</span></button></div></div></section>
+
+      <section class="screen" id="batch" data-title="title_batch" data-tab="trace"><div class="section"><div class="section-title"><h3 data-i18n="batch_qr">批次二维码</h3><span class="more" data-i18n="published">已发布</span></div><div class="card" style="text-align:center"><div class="qr-box"></div><div class="tag-row" style="justify-content:center"><span class="tag gold">JDM-0812-03</span><span class="tag" data-i18n="quality_gift">礼品级</span><span class="tag blue" data-i18n="scan_128">128次扫码</span></div></div></div><div class="section"><div class="list"><button class="item-btn" type="button" data-go="consumer"><div class="avatar">📱</div><div><h4 data-i18n="preview_scan">预览扫码页</h4><p data-i18n="batch_line">吉迪03号山场｜松茸妈妈2组｜礼品级</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="premium"><div class="avatar">💰</div><div><h4 data-i18n="view_distribution">查看分配</h4><p data-i18n="split_line">40/20/20/20 透明规则</p></div><span class="arrow">›</span></button></div></div></section>
+
+      <section class="screen" id="premium" data-title="title_premium" data-tab="profile"><div class="section"><div class="section-title"><h3 data-i18n="premium_title">透明溢价分配</h3><span class="more">JDM-0812-03</span></div><div class="card"><p data-i18n="premium_desc">本批次确认溢价：销售价减基础收购价。</p><div class="big-num">¥3,200</div><div class="split-bar"><span></span><span></span><span></span><span></span></div><div class="tag-row"><span class="tag" data-i18n="split_collectors">40%采摘组</span><span class="tag gold" data-i18n="split_childcare">20%托育</span><span class="tag blue" data-i18n="split_ecology">20%生态</span><span class="tag red" data-i18n="split_coop">20%合作社</span></div></div></div><div class="section"><div class="list"><button class="item-btn" type="button" data-go="groupDetail"><div class="avatar">👩</div><div><h4 data-i18n="reward_collectors">采摘组妇女奖励</h4><p>¥1,280</p></div><span class="amount">40%</span></button><button class="item-btn" type="button" data-go="childcare"><div class="avatar">☂️</div><div><h4 data-i18n="fund_childcare">奶奶托育基金</h4><p>¥640</p></div><span class="amount">20%</span></button><button class="item-btn" type="button" data-go="mountainArea"><div class="avatar">🌲</div><div><h4 data-i18n="fund_ecology">山场生态管护</h4><p>¥640</p></div><span class="amount">20%</span></button></div></div><div class="section"><button class="gold-btn" type="button" data-go="distributionSuccess" data-i18n="confirm_distribution">确认并生成公开说明</button></div></section>
+
+      <section class="screen" id="distributionSuccess" data-title="title_distribution_success" data-tab="profile"><div class="success"><div class="success-icon">✓</div><h2 data-i18n="distribution_success_title">公开说明已生成</h2><p data-i18n="distribution_success_desc">消费者扫码页将展示中文、日文和英文版溢价分配说明。</p></div><div class="section"><div class="btn-row"><button class="secondary" type="button" data-go="premium" data-i18n="back_distribution">返回分配</button><button class="primary" type="button" data-go="consumer" data-i18n="view_consumer">查看消费者页</button></div></div></section>
+
+      <section class="screen" id="consumer" data-title="title_consumer" data-tab="none"><div class="consumer-hero"><div><span class="mini-pill" data-i18n="scan_pill">二维码溯源｜三语页面</span><h2 data-i18n="scan_title">来自迪庆高山的松茸</h2><p data-i18n="scan_meta">采摘日期 2026-08-12｜JD-03｜礼品级</p></div></div><div class="section"><div class="grid-2"><button class="card-btn" type="button" data-go="mountainArea"><h4 data-i18n="scan_area_title">🌲 山场</h4><p data-i18n="scan_area_desc">吉迪03号山场，约3200米，精确坐标隐藏。</p></button><button class="card-btn" type="button" data-go="groupDetail"><h4 data-i18n="scan_group_title">🧺 采集组</h4><p data-i18n="scan_group_desc">吉迪松茸妈妈2组，4名成员完成采摘。</p></button></div></div><div class="section"><div class="section-title"><h3 data-i18n="scan_story_title">松茸妈妈故事</h3><button class="secondary" type="button" data-go="voice" style="width:auto;padding:7px 10px;border-radius:999px;font-size:12px;" data-i18n="listen_voice">听语音</button></div><div class="card"><h4 data-i18n="person_yangjin">央金妈妈</h4><p data-i18n="scan_story_desc">她有11年采摘经验，清晨进入森林，寻找松茸露出地面的细小裂纹。</p><div class="tag-row"><span class="tag" data-i18n="authorized">已授权</span><span class="tag gold">15s voice</span></div></div></div><div class="section"><div class="section-title"><h3 data-i18n="community_return">你的购买如何回馈社区</h3><span class="more" data-i18n="ledger">透明账本</span></div><div class="card"><div class="split-bar"><span></span><span></span><span></span><span></span></div><p data-i18n="scan_distribution">40%奖励采集组，20%进入奶奶托育基金，20%用于山场生态管护，20%用于合作社运营。</p></div></div><div class="section"><button class="primary" type="button" data-go="share" data-i18n="share_story">分享这份松茸故事</button></div></section>
+
+      <section class="screen" id="share" data-title="title_share" data-tab="none"><div class="success"><div class="success-icon">🔗</div><h2 data-i18n="share_title">分享卡片已生成</h2><p data-i18n="share_desc">正式版会调用微信分享能力。原型中点击按钮返回扫码页。</p></div><div class="section"><button class="primary" type="button" data-go="consumer" data-i18n="back_scan">返回扫码页</button></div></section>
+
+      <section class="screen" id="notice" data-title="title_notice" data-tab="home"><div class="section"><div class="section-title"><h3 data-i18n="coop_notice">合作社通知</h3><span class="more" data-i18n="two_unread">2条未读</span></div><div class="list"><button class="item-btn" type="button" data-go="motherHome"><div class="avatar">📣</div><div><h4 data-i18n="notice_1_title">今日收购时间延长</h4><p data-i18n="notice_1_desc">礼品级松茸请单独分拣后交货。</p></div><span class="arrow">›</span></button><button class="item-btn" type="button" data-go="childcare"><div class="avatar">☂️</div><div><h4 data-i18n="notice_2_title">市场安全角已开放</h4><p data-i18n="notice_2_desc">交货时可临时照看孩子。</p></div><span class="arrow">›</span></button></div></div><div class="section"><button class="primary" type="button" data-go="motherHome" data-i18n="back_home">返回首页</button></div></section>
+    </div>
+
+    <nav class="bottom-tab" aria-label="底部导航">
+      <button class="tab-btn active" type="button" data-tab-go="motherHome"><b>🏠</b><span data-i18n="tab_home">首页</span></button>
+      <button class="tab-btn" type="button" data-tab-go="trace"><b>🧺</b><span data-i18n="tab_trace">采摘</span></button>
+      <button class="tab-btn" type="button" data-tab-go="childcare"><b>☂️</b><span data-i18n="tab_childcare">托育</span></button>
+      <button class="tab-btn" type="button" data-tab-go="story"><b>👤</b><span data-i18n="tab_profile">我的</span></button>
+    </nav>
+    <div class="toast" id="toast">已跳转</div>
+  </main>
+
+  <script>
+    const I18N = {
+      zh:{
+        title_role:'身份选择',title_mother_home:'采摘母亲首页',title_trace:'采集溯源',title_record_success:'提交成功',title_group_detail:'采集组详情',title_area:'山场信息',title_date:'日期选择',title_story:'故事授权',title_voice:'语音问候',title_childcare:'菌伞托育',title_child_apply:'托育报名',title_apply_success:'报名成功',title_childcare_status:'托育状态',title_emergency:'异常上报',title_grandma:'奶奶照护员',title_checkin_done:'签到完成',title_admin:'合作社管理',title_batch:'批次二维码',title_premium:'溢价分配',title_distribution_success:'公开说明',title_consumer:'消费者扫码页',title_share:'分享页面',title_notice:'合作社通知',
+        brand_pill:'三语可选｜中・日・EN',brand_title:'松茸妈妈护照',brand_desc:'连接采集组溯源、生产者叙事、季节性托育和透明溢价分配的小程序。',choose_role:'选择身份',prototype_mode:'原型演示',role_mother:'我是采摘母亲',role_mother_desc:'查看采集组、孩子托育、收益和故事授权',role_grandma:'我是奶奶照护员',role_grandma_desc:'查看排班、签到签退与异常上报',role_admin:'我是合作社管理员',role_admin_desc:'管理批次、二维码、托育点和溢价分配',role_consumer:'我是消费者',role_consumer_desc:'查看三语溯源故事和社区回馈',
+        mother_pill:'采摘母亲端',mother_greeting:'央金，早上好',mother_desc:'今日山场为“吉迪03号山场”。孩子已在C01菌伞点签到。',today_status:'今日状态',season_day:'采摘季第18天',today_weight:'本组今日交货',today_bonus:'预计今日溢价奖励',quick_entry:'快捷入口',all_jump:'全部可跳转',my_group:'🧺 我的采集组',my_group_desc:'吉迪松茸妈妈2组，4名成员',childcare_home:'☂️ 孩子托育',childcare_home_desc:'拉姆已签到，15:30签退',my_income:'💰 我的收益',income_desc:'本季累计溢价奖励 ¥1,280',story_auth:'🎙️ 故事授权',story_auth_desc:'合影已授权，语音已上传',coop_notice:'合作社通知',view_all:'查看全部',notice_1_title:'今日收购时间延长',notice_1_desc:'礼品级松茸请单独分拣后交货。',notice_2_title:'市场安全角已开放',notice_2_desc:'交货时可临时照看孩子。',
+        today_record:'今日采摘记录',pending_review:'待管理员审核',field_group:'采集组',group_name:'吉迪松茸妈妈2组',field_area:'山场编号',area_name:'JD-03｜吉迪03号山场',field_date:'采摘日期',today:'今天',field_members:'参与组员',members_names:'央金、卓玛、拉珍、白玛',field_quality:'品质等级',quality_gift:'礼品级',submit_record:'提交采摘记录',trace_timeline:'溯源时间线',before_qr:'批次生成前',timeline_1_title:'07:00 采集组签到',timeline_1_desc:'NFC腕带或身份码记录采集组与山场。',timeline_2_title:'14:30 村口收购点交货',timeline_2_desc:'合作社录入重量与品质等级。',timeline_3_title:'17:00 生成二维码',timeline_3_desc:'消费者可查看山场、故事与溢价分配。',record_success_title:'采摘记录已提交',record_success_desc:'等待合作社质检员审核后，将生成批次二维码和三语消费者页面。',back_trace:'返回采摘',view_batch:'查看批次',verified:'已认证',group_detail_desc:'以采集组为单位溯源，保护个人隐私，同时让真实劳动被看见。',members:'组员',years_exp:'年经验',person_yangjin:'央金妈妈',person_zhuoma:'卓玛妈妈',member_desc_1:'11年采摘经验｜语音已授权',member_desc_2:'8年采摘经验｜仅展示合影',area_name_short:'吉迪03号山场',area_desc:'海拔约3200米，只展示山场故事，不公开精确坐标。',altitude:'海拔',groups:'采集组',eco_score:'生态评分',area_note:'山场信息用于消费者理解产地环境，也用于生态管护基金的透明记录。',date_title:'日期选择',date_desc:'原型中固定为今天。正式版可选择采摘日期并保留修改日志。',confirm_back:'确认并返回',
+        story_auth_title:'我的故事授权',can_revoke:'可随时撤回',auth_photo:'展示采集组合影',auth_photo_desc:'消费者可看到采集组照片。',auth_voice:'展示15秒语音问候',auth_voice_desc:'用自己的声音向消费者问候。',auth_name:'展示昵称，不展示真实全名',auth_name_desc:'默认保护隐私，完整身份不公开。',voice_preview:'语音预览',back_home:'返回首页',preview_consumer:'预览消费者页',voice_playing:'正在播放语音问候',voice_sentence:'愿这份松茸把高山清晨的香气带给你。',voice_back:'播放完成，返回',
+        fungus_plan:'菌伞计划',childcare_title:'季节性社区互助托育',childcare_desc:'村委会活动室、奶奶院落和交易市场安全角，帮助妈妈安心采摘。',open_sites:'开放点位',children_today:'今日儿童',grandmas_today:'照护员',care_actions:'托育服务',today_checked:'今日已签到',child_apply:'托育报名',child_apply_desc:'选择日期、点位与健康备注。',child_status:'孩子状态',child_status_desc:'C01市场安全角｜已签到。',emergency_report:'异常上报',emergency_desc_short:'一键通知监护人、村委会和村医。',capacity_live:'容量实时更新',child_name:'儿童姓名',child_demo_name:'拉姆',child_demo_name2:'尼玛',care_site:'托育点',market_safe_corner:'C01交易市场安全角',health_note:'健康备注',health_ok:'无过敏，下午提醒喝水',submit_apply:'提交报名',child_apply_note:'托育点通过村委会/妇联基础安全核验后开放，签到签退记录仅相关人员可见。',apply_success_title:'托育报名已提交',apply_success_desc:'奶奶照护员将在开园前看到儿童名单与健康备注。',back_childcare:'返回托育',view_status:'查看状态',checked_in:'已签到',status_desc:'C01交易市场安全角｜今日08:20签到｜预计15:30签退。',grandma_ashi:'阿西奶奶负责',safe_checked:'场所已核验',check_1:'08:20 签到',check_1_desc:'照护员已确认儿童状态正常。',check_2:'12:00 午间观察',check_2_desc:'已饮水，情绪稳定。',check_3:'15:30 预计签退',check_3_desc:'母亲交货后可接回。',emergency_title:'异常上报入口',emergency_desc:'正式版会同时通知监护人、村委会和村医。原型中点击按钮返回托育页。',processed_back:'已处理，返回',grandma_ashi_name:'阿西奶奶',grandma_today_desc:'今日负责C01｜服务4小时｜预计5名儿童。',children_list:'今日儿童',on_duty:'值班中',child_card_status:'08:20已签到，状态正常。',child_card_wait:'待签到。',one_click_checkin:'一键签到',checkin_done_title:'签到已记录',checkin_done_desc:'记录将同步给监护人、村委会和托育看板。',back_grandma:'返回照护员页',
+        admin_workbench:'合作社管理台',today_operation:'今日运营',batches:'批次',funds:'托育基金',todo_list:'待办事项',manage_records:'采摘记录审核',manage_records_desc:'确认重量、等级与批次。',manage_qr:'二维码生成',manage_qr_desc:'生成包装扫码页面。',manage_premium:'溢价分配',manage_premium_desc:'确认分配并生成公开说明。',batch_qr:'批次二维码',published:'已发布',scan_128:'128次扫码',preview_scan:'预览扫码页',batch_line:'吉迪03号山场｜松茸妈妈2组｜礼品级',view_distribution:'查看分配',split_line:'40/20/20/20 透明规则',premium_title:'透明溢价分配',premium_desc:'本批次确认溢价：销售价减基础收购价。',split_collectors:'40%采摘组',split_childcare:'20%托育',split_ecology:'20%生态',split_coop:'20%合作社',reward_collectors:'采摘组妇女奖励',fund_childcare:'奶奶托育基金',fund_ecology:'山场生态管护',confirm_distribution:'确认并生成公开说明',distribution_success_title:'公开说明已生成',distribution_success_desc:'消费者扫码页将展示中文、日文和英文版溢价分配说明。',back_distribution:'返回分配',view_consumer:'查看消费者页',
+        scan_pill:'二维码溯源｜三语页面',scan_title:'来自迪庆高山的松茸',scan_meta:'采摘日期 2026-08-12｜JD-03｜礼品级',scan_area_title:'🌲 山场',scan_area_desc:'吉迪03号山场，约3200米，精确坐标隐藏。',scan_group_title:'🧺 采集组',scan_group_desc:'吉迪松茸妈妈2组，4名成员完成采摘。',scan_story_title:'松茸妈妈故事',listen_voice:'听语音',scan_story_desc:'她有11年采摘经验，清晨进入森林，寻找松茸露出地面的细小裂纹。',authorized:'已授权',community_return:'你的购买如何回馈社区',ledger:'透明账本',scan_distribution:'40%奖励采集组，20%进入奶奶托育基金，20%用于山场生态管护，20%用于合作社运营。',share_story:'分享这份松茸故事',share_title:'分享卡片已生成',share_desc:'正式版会调用微信分享能力。原型中点击按钮返回扫码页。',back_scan:'返回扫码页',two_unread:'2条未读',tab_home:'首页',tab_trace:'采摘',tab_childcare:'托育',tab_profile:'我的',toast_go:'已跳转：',toast_lang:'已切换：中文',page_missing:'页面未配置：'
+      },
+      ja:{
+        title_role:'役割選択',title_mother_home:'母親ホーム',title_trace:'採取トレース',title_record_success:'送信完了',title_group_detail:'採取組詳細',title_area:'山場情報',title_date:'日付選択',title_story:'ストーリー同意',title_voice:'音声挨拶',title_childcare:'菌傘託児',title_child_apply:'託児申込',title_apply_success:'申込完了',title_childcare_status:'託児状況',title_emergency:'異常報告',title_grandma:'おばあちゃん',title_checkin_done:'チェックイン完了',title_admin:'合作社管理',title_batch:'QRバッチ',title_premium:'プレミアム配分',title_distribution_success:'公開説明',title_consumer:'消費者ページ',title_share:'共有ページ',title_notice:'合作社通知',
+        brand_pill:'三言語プロトタイプ｜中・日・EN',brand_title:'松茸ママ・パスポート',brand_desc:'採取組トレース、生産者ストーリー、季節託児、透明なプレミアム配分をつなぐミニプログラム。',choose_role:'役割を選択',prototype_mode:'プロトタイプ',role_mother:'採取する母親',role_mother_desc:'採取組、託児、収益、ストーリー同意を確認',role_grandma:'おばあちゃんケア担当',role_grandma_desc:'シフト、チェックイン、異常報告を確認',role_admin:'合作社管理者',role_admin_desc:'バッチ、QR、託児点、配分を管理',role_consumer:'消費者',role_consumer_desc:'三言語の産地ストーリーと地域還元を見る',role_note:'画面の高さを拡張し、各ページはミニプログラム内部でスクロールせずに表示できます。',
+        mother_pill:'母親側',mother_greeting:'ヤンジンさん、おはよう',mother_desc:'本日の山場は「吉迪03」。お子さんはC01菌傘点にチェックイン済み。',today_status:'本日の状況',season_day:'採取季18日目',today_weight:'本日の組の納品',today_bonus:'予想プレミアム報酬',quick_entry:'クイック入口',all_jump:'全て遷移可',my_group:'🧺 私の採取組',my_group_desc:'吉迪松茸ママ2組、4名',childcare_home:'☂️ 子どもの託児',childcare_home_desc:'ラムはチェックイン済み、15:30退所',my_income:'💰 私の収益',income_desc:'今季累計報酬 ¥1,280',story_auth:'🎙️ ストーリー同意',story_auth_desc:'集合写真と音声は同意済み',coop_notice:'合作社通知',view_all:'すべて見る',notice_1_title:'本日の買取時間延長',notice_1_desc:'ギフト級松茸は別に仕分けて納品。',notice_2_title:'市場安全コーナー開放',notice_2_desc:'納品時に短時間の見守りが可能。',
+        today_record:'本日の採取記録',pending_review:'管理者確認待ち',field_group:'採取組',group_name:'吉迪松茸ママ2組',field_area:'山場番号',area_name:'JD-03｜吉迪03山場',field_date:'採取日',today:'今日',field_members:'参加メンバー',members_names:'ヤンジン、ドルマ、ラジェン、ペマ',field_quality:'品質等級',quality_gift:'ギフト級',submit_record:'採取記録を送信',trace_timeline:'トレース時系列',before_qr:'QR生成前',timeline_1_title:'07:00 採取組チェックイン',timeline_1_desc:'NFCまたはIDで採取組と山場を記録。',timeline_2_title:'14:30 村の買取点に納品',timeline_2_desc:'合作社が重量と等級を入力。',timeline_3_title:'17:00 QR生成',timeline_3_desc:'消費者が山場、物語、配分を確認。',record_success_title:'採取記録を送信しました',record_success_desc:'品質確認後、QRコードと三言語ページを生成します。',back_trace:'採取へ戻る',view_batch:'バッチを見る',verified:'認証済み',group_detail_desc:'採取組単位で追跡し、個人のプライバシーを守りながら労働を可視化します。',members:'メンバー',years_exp:'年経験',person_yangjin:'ヤンジンさん',person_zhuoma:'ドルマさん',member_desc_1:'採取11年｜音声同意済み',member_desc_2:'採取8年｜集合写真のみ',area_name_short:'吉迪03山場',area_desc:'標高約3200m。山場の物語のみ表示し、正確な座標は非公開。',altitude:'標高',groups:'採取組',eco_score:'生態評価',area_note:'山場情報は産地理解と生態管理基金の透明化に使われます。',date_title:'日付選択',date_desc:'原型では本日に固定。正式版では日付選択と変更ログを保存。',confirm_back:'確認して戻る',
+        story_auth_title:'私のストーリー同意',can_revoke:'いつでも撤回可',auth_photo:'採取組写真を表示',auth_photo_desc:'消費者が集合写真を見られます。',auth_voice:'15秒の音声挨拶を表示',auth_voice_desc:'自分の声で消費者に挨拶します。',auth_name:'実名ではなくニックネーム表示',auth_name_desc:'初期設定ではプライバシーを保護。',voice_preview:'音声プレビュー',back_home:'ホームへ戻る',preview_consumer:'消費者ページを見る',voice_playing:'音声挨拶を再生中',voice_sentence:'この松茸が高原の朝の香りを届けますように。',voice_back:'再生完了、戻る',
+        fungus_plan:'菌傘計画',childcare_title:'季節型コミュニティ託児',childcare_desc:'村の部屋、おばあちゃんの庭、市場安全角で母親が安心して採取できます。',open_sites:'開放点',children_today:'本日の子ども',grandmas_today:'ケア担当',care_actions:'託児サービス',today_checked:'本日チェック済み',child_apply:'託児申込',child_apply_desc:'日付、場所、健康メモを選択。',child_status:'子どもの状況',child_status_desc:'C01市場安全角｜チェックイン済み。',emergency_report:'異常報告',emergency_desc_short:'保護者、村委会、村医に通知。',capacity_live:'定員リアルタイム',child_name:'子どもの名前',child_demo_name:'ラム',child_demo_name2:'ニマ',care_site:'託児点',market_safe_corner:'C01市場安全角',health_note:'健康メモ',health_ok:'アレルギーなし、午後に水分補給',submit_apply:'申込を送信',child_apply_note:'託児点は基本安全確認後に開放され、記録は関係者のみ閲覧できます。',apply_success_title:'託児申込完了',apply_success_desc:'開園前にケア担当が名簿と健康メモを確認します。',back_childcare:'託児へ戻る',view_status:'状況を見る',checked_in:'チェックイン済み',status_desc:'C01市場安全角｜08:20チェックイン｜15:30退所予定。',grandma_ashi:'アシおばあちゃん担当',safe_checked:'場所確認済み',check_1:'08:20 チェックイン',check_1_desc:'子どもの状態は正常と確認。',check_2:'12:00 昼の確認',check_2_desc:'水分補給済み、情緒安定。',check_3:'15:30 退所予定',check_3_desc:'母親の納品後に迎え可能。',emergency_title:'異常報告入口',emergency_desc:'正式版では保護者、村委会、村医に同時通知します。原型では戻ります。',processed_back:'処理済み、戻る',grandma_ashi_name:'アシおばあちゃん',grandma_today_desc:'本日C01担当｜4時間｜子ども5名予定。',children_list:'本日の子ども',on_duty:'勤務中',child_card_status:'08:20チェックイン、状態正常。',child_card_wait:'チェックイン待ち。',one_click_checkin:'ワンタップ記録',checkin_done_title:'記録しました',checkin_done_desc:'保護者、村委会、託児ボードに同期されます。',back_grandma:'担当ページへ戻る',
+        admin_workbench:'合作社管理台',today_operation:'本日の運営',batches:'バッチ',funds:'託児基金',todo_list:'TODO',manage_records:'採取記録確認',manage_records_desc:'重量、等級、バッチを確認。',manage_qr:'QRコード生成',manage_qr_desc:'包装用スキャンページを作成。',manage_premium:'プレミアム配分',manage_premium_desc:'配分確認と公開説明生成。',batch_qr:'バッチQR',published:'公開済み',scan_128:'128回スキャン',preview_scan:'スキャンページを見る',batch_line:'吉迪03山場｜松茸ママ2組｜ギフト級',view_distribution:'配分を見る',split_line:'40/20/20/20 透明ルール',premium_title:'透明なプレミアム配分',premium_desc:'このバッチのプレミアム：販売価格−基本買取価格。',split_collectors:'40%採取組',split_childcare:'20%託児',split_ecology:'20%生態',split_coop:'20%合作社',reward_collectors:'女性採取者への報酬',fund_childcare:'おばあちゃん託児基金',fund_ecology:'山場生態管理',confirm_distribution:'確認して公開説明生成',distribution_success_title:'公開説明を生成しました',distribution_success_desc:'消費者ページに中国語・日本語・英語で配分を表示します。',back_distribution:'配分へ戻る',view_consumer:'消費者ページを見る',
+        scan_pill:'QRトレース｜三言語ページ',scan_title:'迪慶高原からの松茸',scan_meta:'採取日 2026-08-12｜JD-03｜ギフト級',scan_area_title:'🌲 山場',scan_area_desc:'吉迪03山場、約3200m。正確な座標は非公開。',scan_group_title:'🧺 採取組',scan_group_desc:'吉迪松茸ママ2組、4名が採取。',scan_story_title:'松茸ママの物語',listen_voice:'音声を聞く',scan_story_desc:'採取歴11年。夜明けに森へ入り、松茸が出る小さな割れ目を探します。',authorized:'同意済み',community_return:'購入が地域に還元される仕組み',ledger:'透明台帳',scan_distribution:'40%は採取組へ、20%は託児基金、20%は山場生態管理、20%は合作社運営へ。',share_story:'この松茸の物語を共有',share_title:'共有カード生成済み',share_desc:'正式版ではWeChat共有を使います。原型では戻ります。',back_scan:'スキャンページへ戻る',two_unread:'未読2件',tab_home:'ホーム',tab_trace:'採取',tab_childcare:'託児',tab_profile:'自分',toast_go:'移動：',toast_lang:'切替済み：日本語',page_missing:'未設定ページ：'
+      },
+      en:{
+        title_role:'Choose Role',title_mother_home:'Mother Home',title_trace:'Traceability',title_record_success:'Submitted',title_group_detail:'Group Details',title_area:'Mountain Plot',title_date:'Date',title_story:'Story Consent',title_voice:'Voice Greeting',title_childcare:'Umbrella Care',title_child_apply:'Care Signup',title_apply_success:'Signup Done',title_childcare_status:'Care Status',title_emergency:'Emergency',title_grandma:'Caregiver',title_checkin_done:'Check-in Done',title_admin:'Co-op Admin',title_batch:'Batch QR',title_premium:'Premium Split',title_distribution_success:'Public Note',title_consumer:'Consumer Page',title_share:'Share Page',title_notice:'Co-op Notices',
+        brand_pill:'Trilingual prototype｜CN・JP・EN',brand_title:'Matsutake Mother Passport',brand_desc:'A mini program linking group traceability, producer stories, seasonal childcare, and transparent premium allocation.',choose_role:'Choose a role',prototype_mode:'Prototype',role_mother:'Matsutake Mother',role_mother_desc:'View group, childcare, income, and story consent',role_grandma:'Grandma Caregiver',role_grandma_desc:'View shifts, check-ins, and reports',role_admin:'Co-op Admin',role_admin_desc:'Manage batches, QR pages, care sites, and allocation',role_consumer:'Consumer',role_consumer_desc:'View trilingual origin story and community return',role_note:'The prototype height has been increased so each page is fully visible without internal mini-program scrolling.',
+        mother_pill:'Mother side',mother_greeting:'Good morning, Yangjin',mother_desc:'Today’s plot is Jidi No.03. Your child has checked in at C01 Umbrella Care.',today_status:'Today',season_day:'Harvest day 18',today_weight:'Group delivery',today_bonus:'Estimated premium reward',quick_entry:'Quick actions',all_jump:'All buttons work',my_group:'🧺 My group',my_group_desc:'Jidi Mothers Group 2, 4 members',childcare_home:'☂️ Childcare',childcare_home_desc:'Lamu checked in, checkout 15:30',my_income:'💰 My income',income_desc:'Season premium reward ¥1,280',story_auth:'🎙️ Story consent',story_auth_desc:'Photo and voice approved',coop_notice:'Co-op notices',view_all:'View all',notice_1_title:'Purchase time extended',notice_1_desc:'Sort gift-grade matsutake separately.',notice_2_title:'Market safety corner open',notice_2_desc:'Temporary care is available during delivery.',
+        today_record:'Today’s harvest record',pending_review:'Pending review',field_group:'Collection group',group_name:'Jidi Mothers Group 2',field_area:'Plot code',area_name:'JD-03｜Jidi No.03 Plot',field_date:'Harvest date',today:'Today',field_members:'Participants',members_names:'Yangjin, Dolma, Lazhen, Pema',field_quality:'Quality grade',quality_gift:'Gift grade',submit_record:'Submit harvest record',trace_timeline:'Trace timeline',before_qr:'Before QR',timeline_1_title:'07:00 Group check-in',timeline_1_desc:'NFC band or ID records group and plot.',timeline_2_title:'14:30 Delivery at village point',timeline_2_desc:'Co-op records weight and grade.',timeline_3_title:'17:00 QR generated',timeline_3_desc:'Consumers see plot, story, and allocation.',record_success_title:'Harvest record submitted',record_success_desc:'After quality review, a batch QR and trilingual page will be generated.',back_trace:'Back to harvest',view_batch:'View batch',verified:'Verified',group_detail_desc:'Trace by collection group to protect privacy while making real labor visible.',members:'Members',years_exp:'Years',person_yangjin:'Mother Yangjin',person_zhuoma:'Mother Dolma',member_desc_1:'11 years harvesting｜Voice approved',member_desc_2:'8 years harvesting｜Group photo only',area_name_short:'Jidi No.03 Plot',area_desc:'About 3,200 m. The story is shown, exact coordinates are hidden.',altitude:'Altitude',groups:'Groups',eco_score:'Eco score',area_note:'Plot data helps consumers understand origin and supports transparent ecology funds.',date_title:'Date picker',date_desc:'Fixed to today in prototype. The formal version supports date choice and logs changes.',confirm_back:'Confirm and back',
+        story_auth_title:'My story consent',can_revoke:'Revocable anytime',auth_photo:'Show group photo',auth_photo_desc:'Consumers can see the collection group photo.',auth_voice:'Show 15-second greeting',auth_voice_desc:'Greet consumers with your own voice.',auth_name:'Show nickname, not full name',auth_name_desc:'Privacy is protected by default.',voice_preview:'Voice preview',back_home:'Back home',preview_consumer:'Preview consumer page',voice_playing:'Playing voice greeting',voice_sentence:'May this matsutake bring you the scent of a highland morning.',voice_back:'Done, back',
+        fungus_plan:'Umbrella Plan',childcare_title:'Seasonal community childcare',childcare_desc:'Village rooms, grandma courtyards, and market corners help mothers harvest with peace of mind.',open_sites:'Open sites',children_today:'Children today',grandmas_today:'Caregivers',care_actions:'Care services',today_checked:'Checked in today',child_apply:'Care signup',child_apply_desc:'Choose date, site, and health notes.',child_status:'Child status',child_status_desc:'C01 Market Safety Corner｜Checked in.',emergency_report:'Report issue',emergency_desc_short:'Notify guardian, village committee, and doctor.',capacity_live:'Live capacity',child_name:'Child name',child_demo_name:'Lamu',child_demo_name2:'Nyima',care_site:'Care site',market_safe_corner:'C01 Market Safety Corner',health_note:'Health note',health_ok:'No allergy; remind water in afternoon',submit_apply:'Submit signup',child_apply_note:'Sites open after basic safety checks; records are visible only to related users.',apply_success_title:'Signup submitted',apply_success_desc:'The caregiver will see the child list and health notes before opening.',back_childcare:'Back to care',view_status:'View status',checked_in:'Checked in',status_desc:'C01 Market Safety Corner｜Checked in at 08:20｜Expected checkout 15:30.',grandma_ashi:'Grandma Ashi in charge',safe_checked:'Site checked',check_1:'08:20 Check-in',check_1_desc:'Caregiver confirmed normal status.',check_2:'12:00 Midday check',check_2_desc:'Water given, mood stable.',check_3:'15:30 Expected checkout',check_3_desc:'Mother can pick up after delivery.',emergency_title:'Emergency report entry',emergency_desc:'The formal version notifies guardian, village committee, and doctor. In prototype it returns.',processed_back:'Handled, return',grandma_ashi_name:'Grandma Ashi',grandma_today_desc:'C01 today｜4 hours｜5 children expected.',children_list:'Children today',on_duty:'On duty',child_card_status:'Checked in 08:20, normal.',child_card_wait:'Waiting for check-in.',one_click_checkin:'One-tap check-in',checkin_done_title:'Check-in recorded',checkin_done_desc:'Record syncs to guardian, village committee, and dashboard.',back_grandma:'Back to caregiver',
+        admin_workbench:'Co-op admin',today_operation:'Today’s operations',batches:'Batches',funds:'Care fund',todo_list:'To-do',manage_records:'Harvest review',manage_records_desc:'Confirm weight, grade, and batch.',manage_qr:'QR generation',manage_qr_desc:'Generate package scan page.',manage_premium:'Premium allocation',manage_premium_desc:'Confirm allocation and public note.',batch_qr:'Batch QR code',published:'Published',scan_128:'128 scans',preview_scan:'Preview scan page',batch_line:'Jidi No.03｜Mothers Group 2｜Gift grade',view_distribution:'View allocation',split_line:'40/20/20/20 transparent rule',premium_title:'Transparent premium allocation',premium_desc:'Premium of this batch: selling price minus base purchase price.',split_collectors:'40% collectors',split_childcare:'20% childcare',split_ecology:'20% ecology',split_coop:'20% co-op',reward_collectors:'Women collector reward',fund_childcare:'Grandma childcare fund',fund_ecology:'Mountain ecology care',confirm_distribution:'Confirm and generate public note',distribution_success_title:'Public note generated',distribution_success_desc:'The consumer page will show allocation in Chinese, Japanese, and English.',back_distribution:'Back to allocation',view_consumer:'View consumer page',
+        scan_pill:'QR traceability｜Trilingual page',scan_title:'Matsutake from Diqing Highlands',scan_meta:'Harvest date 2026-08-12｜JD-03｜Gift grade',scan_area_title:'🌲 Mountain plot',scan_area_desc:'Jidi No.03 plot, about 3,200 m. Exact coordinates are hidden.',scan_group_title:'🧺 Collection group',scan_group_desc:'Jidi Mothers Group 2, four members harvested today.',scan_story_title:'Matsutake Mother Story',listen_voice:'Listen',scan_story_desc:'With 11 years of experience, she enters the forest at dawn to find tiny cracks where matsutake emerge.',authorized:'Authorized',community_return:'How your purchase supports the community',ledger:'Ledger',scan_distribution:'40% rewards the group, 20% goes to childcare fund, 20% supports ecology care, and 20% supports co-op operations.',share_story:'Share this matsutake story',share_title:'Share card generated',share_desc:'The formal version will use WeChat sharing. Tap to return in this prototype.',back_scan:'Back to scan page',two_unread:'2 unread',tab_home:'Home',tab_trace:'Harvest',tab_childcare:'Care',tab_profile:'Profile',toast_go:'Navigated: ',toast_lang:'Language: English',page_missing:'Page missing: '
+      }
+    };
+    let lang = localStorage.getItem('matsutakeLang') || 'zh';
+    const stack = ['role'];
+    const titleEl = document.getElementById('pageTitle');
+    const toastEl = document.getElementById('toast');
+    function dict(){return I18N[lang] || I18N.zh;}
+    function activeId(){return document.querySelector('.screen.active')?.id || 'role';}
+    function applyI18n(){
+      document.documentElement.lang = lang === 'ja' ? 'ja' : (lang === 'en' ? 'en' : 'zh-CN');
+      document.querySelectorAll('[data-i18n]').forEach(el=>{ const key=el.dataset.i18n; if(dict()[key] !== undefined) el.textContent = dict()[key]; });
+      document.querySelectorAll('[data-lang]').forEach(btn=>btn.classList.toggle('active', btn.dataset.lang===lang));
+      const active=document.querySelector('.screen.active'); if(active) titleEl.textContent = dict()[active.dataset.title] || active.dataset.title || '';
+      updateTabs();
+    }
+    function showToast(text){toastEl.textContent=text;toastEl.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1200);}
+    function switchLang(next){lang=next;localStorage.setItem('matsutakeLang', lang);applyI18n();showToast(dict().toast_lang);}
+    function go(id, push=true){const target=document.getElementById(id); if(!target){showToast(dict().page_missing + id); return;} document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active')); target.classList.add('active'); if(push && stack[stack.length-1]!==id) stack.push(id); applyI18n();}
+    function back(){ if(stack.length>1){stack.pop(); go(stack[stack.length-1], false);} else {go('role', false);} }
+    function updateTabs(){const tab= document.querySelector('.screen.active')?.dataset.tab || 'none';document.querySelectorAll('.tab-btn').forEach(btn=>btn.classList.toggle('active', btn.dataset.tabGo && document.getElementById(btn.dataset.tabGo)?.dataset.tab === tab));}
+    document.addEventListener('click', e=>{const langBtn=e.target.closest('[data-lang]'); if(langBtn){switchLang(langBtn.dataset.lang); return;} const backBtn=e.target.closest('[data-back]'); if(backBtn){back(); return;} const tabBtn=e.target.closest('[data-tab-go]'); if(tabBtn){go(tabBtn.dataset.tabGo); showToast(dict().toast_go + titleEl.textContent); return;} const goBtn=e.target.closest('[data-go]'); if(goBtn){go(goBtn.dataset.go); showToast(dict().toast_go + titleEl.textContent);}});
+    applyI18n();
+  </script>
+</body>
+</html>
